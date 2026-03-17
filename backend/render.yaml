@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: orbitalwatch-api
+    runtime: node
+    plan: starter
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 8787
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: AISSTREAM_API_KEY
+        sync: false

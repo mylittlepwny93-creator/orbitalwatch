@@ -1,0 +1,13 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  orbitalwatch:
+    build: .
+    env_file: .env
+    ports:
+      - "3000:3000"
+      - "8787:8787"
+    depends_on:
+      - redis
